@@ -12,92 +12,77 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Direction A · Orbit: a quiet picture gallery.
-   Spacing: 4 px steps only (4 8 12 16 24 32 48 64 96). Radius: 8 px everywhere (4 px on focus rings).
-   Type: 4 sizes only — display, title, body, caption. One accent: Orbit Violet, flat. */
+/* Direction C · Index: the games as a list of rows, one picture per row.
+   Spacing: 4 px steps only. Radius: 8 px everywhere. Type: 4 sizes (display, title, body, caption).
+   One accent: Orbit Violet, flat, used on hover, focus and About. No gradients, glows or badges. */
 :root{
-  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;--s16:64px;--s24:96px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;--s16:64px;
   --r:8px;
   --t-display:clamp(2rem,1.4rem + 2.4vw,3rem); --t-title:1.5rem; --t-body:1rem; --t-cap:.875rem;
-  --the:#8a8f99; --ground:#f5f5f6; --ink:#111317; --ink-2:#4b4f58; --line:#dcdde1;
+  --ground:#f5f5f6; --ink:#111317; --ink-2:#4b4f58; --line:#dcdde1; --panel:#ffffff;
   --accent:#7c4dff; --accent-text:#6b3cf5; --on-accent:#fff;
-  --bar:rgba(245,245,246,.82);
-  --ease:cubic-bezier(.16,1,.3,1);
+  --the:#8a8f99;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --the:#9aa0ab; --ground:#0f1013; --ink:#f2f2f3; --ink-2:#a7aab3; --line:#2a2c33; --accent-text:#a58bff; --bar:rgba(15,16,19,.82); color-scheme:dark;
+  --ground:#0f1013; --ink:#f2f2f3; --ink-2:#a7aab3; --line:#2a2c33; --panel:#16181d; --accent-text:#a58bff; --the:#9aa0ab; color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --the:#9aa0ab; --ground:#0f1013; --ink:#f2f2f3; --ink-2:#a7aab3; --line:#2a2c33; --accent-text:#a58bff; --bar:rgba(15,16,19,.82); color-scheme:dark;
+  --ground:#0f1013; --ink:#f2f2f3; --ink-2:#a7aab3; --line:#2a2c33; --panel:#16181d; --accent-text:#a58bff; --the:#9aa0ab; color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scrollbar-color:var(--ink-2) var(--ground);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--t-body)/1.5 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--accent);color:var(--on-accent)}
 :focus-visible{outline:2px solid var(--accent-text);outline-offset:4px;border-radius:4px}
-a{color:var(--accent-text);text-underline-offset:4px;text-decoration-thickness:1px}
 img{display:block;max-width:100%;height:auto}
-h1,h2{font-family:Orbitron,sans-serif;margin:0;text-wrap:balance;letter-spacing:0}
+h1,h2{font-family:Orbitron,sans-serif;margin:0;letter-spacing:0;text-wrap:balance}
 p{margin:0}
-.wrap{width:min(1280px,100% - 2*var(--s4));margin-inline:auto}
-@media (min-width:720px){.wrap{width:min(1280px,100% - 2*var(--s12))}}
+.wrap{width:min(1120px,100% - 2*var(--s4));margin-inline:auto}
+@media (min-width:720px){.wrap{width:min(1120px,100% - 2*var(--s12))}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* header: the only glass on the page, because it sits over the pictures as you scroll */
-.bar{position:sticky;top:0;z-index:10;background:var(--bar);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+/* header: plain, no glass */
+.bar{border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{display:block;width:148px;color:var(--ink)}
 .logo svg{display:block;width:100%;height:auto}
-.theme{display:flex;align-items:center;gap:var(--s2);height:40px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r);background:transparent;color:var(--ink);font:500 var(--t-cap)/1 Onest,sans-serif;cursor:pointer;transition:border-color .16s}
+.theme{display:flex;align-items:center;gap:var(--s2);height:40px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r);background:transparent;color:var(--ink);font:500 var(--t-cap)/1 Onest,sans-serif;cursor:pointer}
 .theme:hover{border-color:var(--ink-2)}
-.theme svg{width:16px;height:16px}
 
 /* intro */
-.intro{padding:var(--s8) 0 var(--s8)}
+.intro{padding:var(--s12) 0 var(--s8)}
+@media (min-width:720px){.intro{padding:var(--s16) 0 var(--s12)}}
 .intro h1{font-size:var(--t-display);font-weight:800;line-height:1.1;max-width:20ch}
 .intro p{margin-top:var(--s4);color:var(--ink-2);max-width:56ch}
-@media (min-width:720px){.intro{padding:var(--s16) 0 var(--s12)}}
 
-/* the games */
-.games{display:grid;gap:var(--s12);padding-bottom:var(--s16)}
-@media (min-width:720px){.games{grid-template-columns:repeat(2,1fr);gap:var(--s12) var(--s8)}}
-@media (min-width:1100px){
-  .games{grid-template-columns:repeat(3,1fr);gap:var(--s16) var(--s8);padding-bottom:var(--s24)}
-  .game.lead{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;gap:var(--s8);align-items:end}
-}
-.game{scroll-margin-top:96px}
-.pic{margin:0;border-radius:var(--r);overflow:hidden;background:#000}
+/* the list: one row per game, picture left on a laptop, stacked on a phone */
+.list{border-top:1px solid var(--line)}
+.game{display:grid;gap:var(--s4);padding:var(--s8) 0;border-bottom:1px solid var(--line)}
+@media (min-width:720px){.game{grid-template-columns:5fr 6fr;gap:var(--s8);align-items:center;padding:var(--s12) 0}}
+.pic{margin:0;border-radius:var(--r);overflow:hidden;background:var(--panel)}
 .pic img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.body{padding-top:var(--s4)}
-.lead .body{padding-top:0}
 .game h2{font-size:var(--t-title);font-weight:700;line-height:1.25}
 .facts{margin-top:var(--s1);font-size:var(--t-cap);color:var(--ink-2)}
-.tagline{margin-top:var(--s3);max-width:60ch}
-.actions{display:flex;align-items:center;gap:var(--s6);margin-top:var(--s4)}
+.tagline{margin-top:var(--s3);max-width:44ch}
+.actions{display:flex;align-items:center;gap:var(--s6);margin-top:var(--s4);flex-wrap:wrap}
 .play{display:inline-flex;align-items:center;gap:var(--s2);min-height:48px;padding:0 var(--s6);border-radius:var(--r);background:var(--ink);color:var(--ground);
   font:600 var(--t-body)/1 Onest,sans-serif;text-decoration:none;transition:background-color .16s,color .16s}
 .play:hover{background:var(--accent);color:var(--on-accent)}
 .play:active{transform:translateY(1px)}
-.play svg{width:16px;height:16px}
-.about-btn{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;padding:0;border:0;background:none;color:var(--accent-text);font:500 var(--t-body)/1 Onest,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.about-btn{display:inline-flex;align-items:center;min-height:48px;padding:0;border:0;background:none;color:var(--accent-text);font:500 var(--t-body)/1 Onest,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .about-btn:hover{text-decoration-thickness:2px}
-.about-btn svg{width:16px;height:16px;transition:transform .32s var(--ease)}
-.about-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
-/* the one authored motion: About opens by growing its row, nothing slides in from nowhere */
-.more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s var(--ease),visibility .32s}
+.more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s cubic-bezier(.16,1,.3,1),visibility .32s}
 .more.open{grid-template-rows:1fr;visibility:visible}
 .more > div{overflow:hidden}
 .more p{padding-top:var(--s3);color:var(--ink-2);max-width:60ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* footer */
-.foot{border-top:1px solid var(--line);padding:var(--s12) 0 calc(var(--s12) + env(safe-area-inset-bottom))}
+.foot{padding:var(--s12) 0 calc(var(--s12) + env(safe-area-inset-bottom))}
 .foot .wrap{display:grid;gap:var(--s8)}
 @media (min-width:720px){.foot .wrap{grid-template-columns:1fr 1fr}}
 .foot h2{font:600 var(--t-body)/1.5 Onest,sans-serif}
 .foot p{margin-top:var(--s2);color:var(--ink-2);max-width:56ch}
 .foot small{display:block;margin-top:var(--s6);font-size:var(--t-cap);color:var(--ink-2)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -110,9 +95,7 @@ p{margin:0}
         <ellipse cx="50" cy="52" rx="44" ry="17" fill="none" stroke="#7c4dff" stroke-width="7" transform="rotate(-24 50 52)" clip-path="url(#lf)"/>
         <text x="112" y="66" font-family="Orbitron, sans-serif" font-weight="800" font-size="42" letter-spacing="2" fill="currentColor"><tspan style="fill:var(--the)">THE</tspan>FRST</text></svg>
     </a>
-    <button class="theme" type="button" id="theme">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="sr">Switch to </span><span id="theme-label">Dark</span>
-    </button>
+    <button class="theme" type="button" id="theme"><span class="sr">Switch to </span><span id="theme-label">Dark</span></button>
   </div>
 </header>
 
@@ -121,7 +104,7 @@ p{margin:0}
     <h1>Games and worlds made by TheFrst.</h1>
     <p>Eight games and worlds you can try right now in your phone or laptop browser. All free, with no account and nothing to install.</p>
   </section>
-  <div class="games" id="games"></div>
+  <div class="list" id="games"></div>
 </main>
 
 <footer class="foot">
@@ -142,19 +125,18 @@ p{margin:0}
 <script>
 (() => {
   const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-  const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   const list = document.getElementById("games");
   list.innerHTML = window.GAMES.map((g, i) => `
-    <article class="game${i === 0 ? " lead" : ""}" id="${g.id}" aria-labelledby="${g.id}-h">
+    <article class="game" id="${g.id}" aria-labelledby="${g.id}-h">
       <figure class="pic"><img src="img/${g.id}-wide.webp" width="960" height="540" alt="${esc(g.alt.wide)}" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'}></figure>
-      <div class="body">
+      <div>
         <h2 id="${g.id}-h">${esc(g.name)}</h2>
         <p class="facts">${esc(g.facts)}</p>
         <p class="tagline">${esc(g.tagline)}</p>
         <div class="actions">
-          <a class="play" href="${g.url}" target="_blank" rel="noopener noreferrer">Play ${arrow}<span class="sr">${esc(g.name)} (opens in a new tab)</span></a>
-          <button class="about-btn" type="button" aria-expanded="false" aria-controls="${g.id}-more">About ${chev}</button>
+          <a class="play" href="${g.url}" target="_blank" rel="noopener noreferrer">Play ${arrow}<span class="sr">${esc(g.name)}, opens in a new tab</span></a>
+          <button class="about-btn" type="button" aria-expanded="false" aria-controls="${g.id}-more">About</button>
         </div>
         <div class="more" id="${g.id}-more"><div><p>${esc(g.about)}</p><p>${esc(g.more)}</p></div></div>
       </div>
@@ -165,7 +147,6 @@ p{margin:0}
     b.setAttribute("aria-expanded", open);
     document.getElementById(b.getAttribute("aria-controls")).classList.toggle("open", open);
   });
-
   const root = document.documentElement, lbl = document.getElementById("theme-label");
   const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   const sync = () => lbl.textContent = isDark() ? "Light" : "Dark";

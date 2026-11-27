@@ -1,5 +1,5 @@
 /* TheFrst hub: the game list both design directions read from.
-   Card text is a DRAFT: Samuel has the creative say on his games' wording.
+   Card text OK'd by Samuel on 2026-11-27 (he keeps the creative say on future changes).
    Every fact here comes from the game's own site or project notes. */
 window.GAMES = [
   {
