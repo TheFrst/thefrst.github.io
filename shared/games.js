@@ -3,6 +3,15 @@
    Every fact here comes from the game's own site or project notes. */
 window.GAMES = [
   {
+    id: "steelfighters", name: "Steel Fighters", url: "https://thefrst.github.io/Frstborn/robots/",
+    genre: "Robot garage", players: "Solo",
+    facts: "Robot garage · 16 parts, 8 gear, 4 tuning sliders · Preview",
+    tagline: "Design, build and tune your own boxing robot, like a car in a garage.",
+    about: "Pick a head, body, arms and legs, paint it and fit up to two pieces of gear. Every part has a real size, weight and power draw, so your robot lands in a real weight class.",
+    more: "Tune the motors, gear ratio, plating and stance, then check the spec sheet. Save up to three Steel Fighters. Fights in the FightTgthr arena come later.",
+    alt: { phone: "Steel Fighters: an orange robot standing on the garage turntable", wide: "Steel Fighters: three robots, teal, orange and red, standing on garage turntables" }
+  },
+  {
     id: "touchline", name: "Touchline Career", url: "https://thefrst.github.io/Touchlinefc/",
     genre: "Football career", players: "Solo or up to 9",
     facts: "Football career · Real clubs, 1990 to today · Solo or up to 9 players",
