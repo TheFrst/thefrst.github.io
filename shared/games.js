@@ -21,6 +21,15 @@ window.GAMES = [
     alt: { phone: "Big Head Football: the demo match above the Set up the match options", wide: "Big Head Football: a demo match on Lapangan Merdeka, with two big-headed players and the match setup below" }
   },
   {
+    id: "jagomahjong", name: "JagoMahjong", url: "https://thefrst.github.io/JagoMahjong/",
+    genre: "Mahjong", players: "Solo",
+    facts: "Mahjong · Daily puzzle · Hong Kong mahjong vs 3 bots",
+    tagline: "Sharpen your mahjong with a daily puzzle and games against bots, no gambling.",
+    about: "Every day brings one new hand: which tile do you discard? Get the answer explained, keep your streak and watch your rating climb. Then sit down for a Hong Kong mahjong game against three bots at Easy, Medium or Hard.",
+    more: "Play 1 or 4 hands, with Chicken, 3 fan or 5 fan scoring, and jokers if you like. Practise as much as you want, read the lessons and rules, and play in Bahasa Indonesia, English or Chinese. No betting, no coins, and your progress stays on your device.",
+    alt: { phone: "JagoMahjong: the home page with Sharpen your mahjong, no gambling and today's puzzle hand", wide: "JagoMahjong: a Hong Kong mahjong table in play, with three bots and your hand of tiles at the bottom" }
+  },
+  {
     id: "touchline", name: "Touchline Career", url: "https://thefrst.github.io/Touchlinefc/",
     genre: "Football career", players: "Solo or up to 9",
     facts: "Football career · Real clubs, 1990 to today · Solo or up to 9 players",
