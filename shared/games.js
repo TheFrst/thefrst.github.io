@@ -12,6 +12,15 @@ window.GAMES = [
     alt: { phone: "Steel Fighters: an orange robot standing on the garage turntable", wide: "Steel Fighters: three robots, teal, orange and red, standing on garage turntables" }
   },
   {
+    id: "bigheadfootball", name: "Big Head Football", url: "https://thefrst.github.io/BigHeadFootball/",
+    genre: "Arcade football", players: "Solo or 2 players",
+    facts: "Arcade football · 6 power-ups · Solo or 2 players",
+    tagline: "Play 1v1 football with huge heads, against the computer or a friend.",
+    about: "Pick a head and a kit for each side, choose a match of 1, 2 or 3 minutes, then kick off at Lapangan Merdeka. The heads are Budi, Kevin, Rina, Joko, Ucok and Dewi.",
+    more: "Six power-ups pop up as bubbles: Big Head, Shrink Ray, Turbo Boots, Fireball, Freeze and Goal Wall. Pop them with your head or the ball. Sound starts off; turn it on top right.",
+    alt: { phone: "Big Head Football: the demo match above the Set up the match options", wide: "Big Head Football: a demo match on Lapangan Merdeka, with two big-headed players and the match setup below" }
+  },
+  {
     id: "touchline", name: "Touchline Career", url: "https://thefrst.github.io/Touchlinefc/",
     genre: "Football career", players: "Solo or up to 9",
     facts: "Football career · Real clubs, 1990 to today · Solo or up to 9 players",
