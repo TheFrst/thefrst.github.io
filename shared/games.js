@@ -3,13 +3,13 @@
    Every fact here comes from the game's own site or project notes. */
 window.GAMES = [
   {
-    id: "steelfighters", name: "Steel Fighters", url: "https://thefrst.github.io/Frstborn/robots/",
-    genre: "Robot garage", players: "Solo",
-    facts: "Robot garage · 16 parts, 8 gear, 4 tuning sliders · Preview",
-    tagline: "Design, build and tune your own boxing robot, like a car in a garage.",
-    about: "Pick a head, body, arms and legs, paint it and fit up to two pieces of gear. Every part has a real size, weight and power draw, so your robot lands in a real weight class.",
-    more: "Tune the motors, gear ratio, plating and stance, then check the spec sheet. Save up to three Steel Fighters. Fights in the FightTgthr arena come later.",
-    alt: { phone: "Steel Fighters: an orange robot standing on the garage turntable", wide: "Steel Fighters: three robots, teal, orange and red, standing on garage turntables" }
+    id: "steelfighters", name: "Steel Fighters", url: "https://thefrst.github.io/Frstborn/arena/",
+    genre: "3D robot boxing", players: "Solo",
+    facts: "3D robot boxing · 8 skills · 3 rounds · Garage with swap parts",
+    tagline: "Build your own boxing robot, then fight it in a 3D arena.",
+    about: "Move anywhere in the ring, throw jabs, hooks and uppercuts, chain combos and fill your super meter for a finisher. Armour plates break off where you land your punches.",
+    more: "In the garage you swap heads, bodies, arms and legs, paint each part and pick 2 of 8 skills, like Rocket Fist or EMP Stun. Play against the computer or watch an auto battle.",
+    alt: { phone: "Steel Fighters: two worn steel robots boxing in a dark 3D arena, with punch buttons below", wide: "Steel Fighters: two worn steel robots trading punches in a spotlit 3D boxing ring with a crowd" }
   },
   {
     id: "bigheadfootball", name: "Big Head Football", url: "https://thefrst.github.io/BigHeadFootball/",
